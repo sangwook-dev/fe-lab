@@ -32,7 +32,7 @@ overrides:
   # 셋은 3.1.5에 두고 advisory가 남는 걸 감수한다. 최신 11.0.4는 pnpm의 minimumReleaseAge
   # 정책에 막혀 11.0.1로 고정. 제거 조건: 세 ^10 의존자가 각각 minimatch 범위를 11.x로 올리면
   # 그 줄을 삭제(3.x 셋은 플러그인이 11.x로 옮기기 전엔 여기서 고칠 수 없다).
-  'eslint>minimatch': 11.0.1
+  'eslint>minimatch': 11.0.10
   '@eslint/config-array>minimatch': 11.0.8
   '@typescript-eslint/typescript-estree>minimatch': 11.0.1
 
