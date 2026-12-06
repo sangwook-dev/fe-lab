@@ -284,7 +284,7 @@ overrides:
   postcss: 8.5.28
   fflate: 0.8.3
   miniflare>undici: 7.30.1
-  eslint>minimatch: 11.0.1
+  eslint>minimatch: 11.0.10
   '@eslint/config-array>minimatch': 11.0.10
   '@typescript-eslint/typescript-estree>minimatch': 11.0.1
 
@@ -8977,7 +8977,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.1
+      minimatch: 11.0.10
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
