@@ -11,18 +11,12 @@ overrides:
   # 나머지(Panda v2의 @pandacss/postcss는 peer `>=8`) 한 벌로 갈라진다. 한 벌로 dedupe하기 위해 유지.
   # (예전엔 @pandacss/core 1.x의 8.5.14 exact 핀도 이유였다 — v2에서 @pandacss/core가 없어졌다.)
   postcss: 8.5.28
-  # satori 0.33.4가 fflate를 0.7.3으로 exact 핀 고정해 GHSA(medium, unzipSync가
+  # satori 0.33.5가 fflate를 0.7.3으로 exact 핀 고정해 GHSA(medium, unzipSync가
   # 손상된 ZIP64 아카이브에서 무한 루프)를 report한다. 패치는 0.7.5+.
   # 형제 의존자 @shuding/opentype.js는 ^0.7.3이라 승급 가능하지만, satori의 exact 핀
   # 때문에 lock file maintenance가 두 벌을 취약한 0.7.3 한 벌로 dedupe해 버린다.
   # 제거 조건: satori가 0.7.5+로 핀을 올리면 삭제.
   fflate: 0.8.3
-  # miniflare(wrangler 경유)가 undici를 7.29.1로 exact 핀 고정해 GHSA-4qv8-2p9j-2685
-  # (moderate, EventSource 무제한 메모리 DoS)·GHSA-f72v-6w45-q472(moderate, 대문자 알고리즘
-  # 이름으로 SRI 우회)를 report한다. 패치는 7.30.1(최신 5.x 베타 5.20261019.2-beta도
-  # 같은 핀, 2026-10-24 확인). jsdom의 undici는 8.x(^8.10.2)라 전역 override로 묶으면
-  # 메이저가 섞이므로 miniflare 아래만 고친다. 제거 조건: miniflare가 핀을 7.30.1+로 올리면 삭제.
-  'miniflare>undici': 7.30.1
   # minimatch GHSA-g3hv-75wg-m249(moderate, globparts 증폭으로 인한 DoS)는 11.0.1+에서만
   # 고쳐졌고 10.x·3.x에는 패치가 없다(2026-11-02 확인, 각 최신 10.2.6·3.1.5). minimatch를 ^10으로
   # 쓰는 eslint·@eslint/config-array·@typescript-eslint/typescript-estree는 10과 11이 같은
