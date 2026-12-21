@@ -7,6 +7,21 @@ packages:
   - 'packages/*/*'
 
 overrides:
+  # semver GHSA-rfgr-cjwv-66j6(moderate, range 파싱 ReDoS)의 패치는 6.x 계열 6.3.2+,
+  # 7.x 계열 7.8.6+ — 둘 다 2026-11-02 발행된 각 라인의 최신판이라 그 뒤로 더 새 패치가 없다.
+  # 의존자 범위(각각 ^6.3.1·^7.8.5·^7.7.3)는 이미 두 버전을 포함하므로 범위 문제가 아니라,
+  # temp override 트릭으로 확인한 결과 pnpm의 minimumReleaseAge 정책이 두 버전을 range
+  # 해석에서 걸러내 override 없이는 lockfile-only install이 취약판(6.3.1·7.8.5)으로 되돌아간다
+  # (이미 있는 'eslint>minimatch' 계열과 같은 증상). 제거 조건: override 없이
+  # `pnpm install --lockfile-only`를 돌려 각각 6.3.2+·7.8.6+로 해석되면 삭제.
+  '@babel/core>semver': 6.3.2
+  '@babel/helper-compilation-targets>semver': 6.3.2
+  'eslint-plugin-import>semver': 6.3.2
+  'node-exports-info>semver': 6.3.2
+  'eslint-plugin-react>semver': 6.3.2
+  'sharp>semver': 7.8.6
+  '@typescript-eslint/typescript-estree>semver': 7.8.6
+  'is-bun-module>semver': 7.8.6
   # next가 postcss를 8.4.31로 exact 핀 고정해서, 오버라이드를 빼면 postcss가 next용 한 벌과
   # 나머지(Panda v2의 @pandacss/postcss는 peer `>=8`) 한 벌로 갈라진다. 한 벌로 dedupe하기 위해 유지.
   # (예전엔 @pandacss/core 1.x의 8.5.14 exact 핀도 이유였다 — v2에서 @pandacss/core가 없어졌다.)
