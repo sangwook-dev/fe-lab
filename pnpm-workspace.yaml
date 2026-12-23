@@ -14,7 +14,7 @@ overrides:
   # 해석에서 걸러내 override 없이는 lockfile-only install이 취약판(6.3.1·7.8.5)으로 되돌아간다
   # (이미 있는 'eslint>minimatch' 계열과 같은 증상). 제거 조건: override 없이
   # `pnpm install --lockfile-only`를 돌려 각각 6.3.2+·7.8.6+로 해석되면 삭제.
-  '@babel/core>semver': 6.3.2
+  '@babel/core>semver': 7.8.6
   '@babel/helper-compilation-targets>semver': 6.3.2
   'eslint-plugin-import>semver': 6.3.2
   'node-exports-info>semver': 6.3.2
