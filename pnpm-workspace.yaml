@@ -16,7 +16,7 @@ overrides:
   # `pnpm install --lockfile-only`를 돌려 각각 6.3.2+·7.8.6+로 해석되면 삭제.
   '@babel/core>semver': 6.3.2
   '@babel/helper-compilation-targets>semver': 6.3.2
-  'eslint-plugin-import>semver': 6.3.2
+  'eslint-plugin-import>semver': 7.8.6
   'node-exports-info>semver': 6.3.2
   'eslint-plugin-react>semver': 6.3.2
   'sharp>semver': 7.8.6
