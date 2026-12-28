@@ -7,21 +7,6 @@ packages:
   - 'packages/*/*'
 
 overrides:
-  # semver GHSA-rfgr-cjwv-66j6(moderate, range 파싱 ReDoS)의 패치는 6.x 계열 6.3.2+,
-  # 7.x 계열 7.8.6+ — 둘 다 2026-11-02 발행된 각 라인의 최신판이라 그 뒤로 더 새 패치가 없다.
-  # 의존자 범위(각각 ^6.3.1·^7.8.5·^7.7.3)는 이미 두 버전을 포함하므로 범위 문제가 아니라,
-  # temp override 트릭으로 확인한 결과 pnpm의 minimumReleaseAge 정책이 두 버전을 range
-  # 해석에서 걸러내 override 없이는 lockfile-only install이 취약판(6.3.1·7.8.5)으로 되돌아간다
-  # (이미 있는 'eslint>minimatch' 계열과 같은 증상). 제거 조건: override 없이
-  # `pnpm install --lockfile-only`를 돌려 각각 6.3.2+·7.8.6+로 해석되면 삭제.
-  '@babel/core>semver': 6.3.2
-  '@babel/helper-compilation-targets>semver': 6.3.2
-  'eslint-plugin-import>semver': 6.3.2
-  'node-exports-info>semver': 6.3.2
-  'eslint-plugin-react>semver': 6.3.2
-  'sharp>semver': 7.8.6
-  '@typescript-eslint/typescript-estree>semver': 7.8.6
-  'is-bun-module>semver': 7.8.6
   # next가 postcss를 8.4.31로 exact 핀 고정해서, 오버라이드를 빼면 postcss가 next용 한 벌과
   # 나머지(Panda v2의 @pandacss/postcss는 peer `>=8`) 한 벌로 갈라진다. 한 벌로 dedupe하기 위해 유지.
   # (예전엔 @pandacss/core 1.x의 8.5.14 exact 핀도 이유였다 — v2에서 @pandacss/core가 없어졌다.)
@@ -32,18 +17,20 @@ overrides:
   # 때문에 lock file maintenance가 두 벌을 취약한 0.7.3 한 벌로 dedupe해 버린다.
   # 제거 조건: satori가 0.7.5+로 핀을 올리면 삭제.
   fflate: 0.8.3
-  # minimatch GHSA-g3hv-75wg-m249(moderate, globparts 증폭으로 인한 DoS)는 11.0.1+에서만
-  # 고쳐졌고 10.x·3.x에는 패치가 없다(2026-11-02 확인, 각 최신 10.2.6·3.1.5). minimatch를 ^10으로
-  # 쓰는 eslint·@eslint/config-array·@typescript-eslint/typescript-estree는 10과 11이 같은
-  # named export(`{ minimatch }`)라 그 아래만 11로 올린다. ^3.1.2인 eslint-plugin-import·
-  # eslint-plugin-jsx-a11y·eslint-plugin-react는 3.x의 기본 export(모듈 자체가 함수)를 부르므로
-  # 전역 override로 11을 주면 lint가 `_minimatch.default is not a function`으로 죽는다 — 이
-  # 셋은 3.1.5에 두고 advisory가 남는 걸 감수한다. 최신 11.0.4는 pnpm의 minimumReleaseAge
-  # 정책에 막혀 11.0.1로 고정. 제거 조건: 세 ^10 의존자가 각각 minimatch 범위를 11.x로 올리면
-  # 그 줄을 삭제(3.x 셋은 플러그인이 11.x로 옮기기 전엔 여기서 고칠 수 없다).
-  'eslint>minimatch': 11.0.10
-  '@eslint/config-array>minimatch': 11.0.10
-  '@typescript-eslint/typescript-estree>minimatch': 11.0.10
+  # minimatch GHSA-g3hv-75wg-m249(moderate, globparts 증폭으로 인한 DoS, 11.0.1+)·
+  # GHSA-c859-jr93-m5j4(moderate, 11.0.8+)는 ^10 의존자(eslint·@eslint/config-array·
+  # @typescript-eslint/typescript-estree — 10과 11이 같은 named export라 그 아래만 11로
+  # 올린다)의 범위를 벗어난다. ^3.1.2인 eslint-plugin-import·eslint-plugin-jsx-a11y·
+  # eslint-plugin-react는 3.x의 기본 export(모듈 자체가 함수)를 부르므로 전역 override로 11을
+  # 주면 lint가 `_minimatch.default is not a function`으로 죽는다 — 이 셋은 override하지
+  # 않는다(2026-12-28 확인, 두 GHSA 모두 3.1.5엔 적용 안 됨 — vulnerable_versions가 7.0.0+·
+  # 7.4.0+부터라 3.x는 애초에 범위 밖). 2026-11-02엔 pnpm의 minimumReleaseAge 정책이 11.0.1
+  # 위를 막아 11.0.10까지만 썼지만 2026-12-28 재확인 결과 최신 11.0.28까지 막힘 없이 해석된다.
+  # 제거 조건: 세 ^10 의존자가 각각 minimatch 범위를 11.x로 올리면 그 줄을 삭제(3.x 셋은
+  # 플러그인이 11.x로 옮기기 전엔 여기서 고칠 수 없다).
+  'eslint>minimatch': 11.0.28
+  '@eslint/config-array>minimatch': 11.0.28
+  '@typescript-eslint/typescript-estree>minimatch': 11.0.28
 
 allowBuilds:
   esbuild: true
