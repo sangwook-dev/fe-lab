@@ -72,9 +72,11 @@ React 앱이 실행되면 `http://localhost:5173/socket`으로 접속합니다.
 ```javascript
 // 1. 클라이언트가 Upgrade 요청
 GET / HTTP/1.1
+Host: localhost:3001
 Upgrade: websocket
 Connection: Upgrade
 Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==
+Sec-WebSocket-Version: 13
 
 // 2. 서버가 101 Switching Protocols 응답
 HTTP/1.1 101 Switching Protocols
